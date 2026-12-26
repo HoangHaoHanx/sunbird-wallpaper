@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunbird Wallpaper & Neon Glass Studio</title>
+  <style>
+    :root {
+      --bg: #070b18;
+      --panel: rgba(16, 24, 52, 0.72);
+      --border: rgba(138, 180, 255, 0.28);
+      --accent: #3867ec;
+      --glow: #8ab4ff;
+      --text: #f2f6ff;
+      --muted: #9eb2e2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 18% 12%, #172758 0%, #070b18 55%, #05070f 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 28px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 103, 236, 0.22);
+      border: 1px solid var(--border);
+      color: var(--glow);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(22px, 4vw, 34px); font-weight: 800; letter-spacing: -0.02em; }
+    header p { color: var(--muted); max-width: 660px; margin: 8px auto 0; font-size: 14.5px; }
+
+    .quick-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center;
+      background: rgba(12, 18, 40, 0.78); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 16px; margin-bottom: 24px;
+    }
+    .quick-bar code {
+      background: rgba(5, 9, 20, 0.85); padding: 6px 12px; border-radius: 8px;
+      color: #6ce0ff; font-size: 13px; border: 1px solid rgba(108, 224, 255, 0.28);
+    }
+    .btn-sm {
+      background: var(--accent); color: #fff; border: 1px solid var(--glow);
+      padding: 6px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: transform 0.12s, opacity 0.15s;
+    }
+    .btn-sm:active { transform: scale(0.97); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+    }
+    .card h2 { font-size: 17px; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 15px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; color: #d6e2ff; margin-bottom: 6px; }
+    .field small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+    .presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .preset-btn {
+      background: rgba(10, 16, 36, 0.72); border: 1px solid var(--border); color: var(--text);
+      padding: 9px 8px; border-radius: 10px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .preset-btn.active { background: rgba(56, 103, 236, 0.34); border-color: #8ab4ff; }
+
+    .upload-zone {
+      border: 1.5px dashed rgba(138, 180, 255, 0.45);
+      border-radius: 13px;
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      background: rgba(8, 13, 28, 0.55);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .upload-zone:hover { border-color: #6ce0ff; background: rgba(16, 28, 58, 0.65); }
+    .upload-zone input { display: none; }
+
+    input[type="text"], select {
+      width: 100%; background: rgba(7, 11, 24, 0.85); border: 1px solid var(--border);
+      color: var(--text); padding: 10px 12px; border-radius: 10px; font-size: 13.5px; outline: none;
+    }
+    input[type="text"]:focus, select:focus { border-color: #6ce0ff; }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .color-pick {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(7, 11, 24, 0.85); border: 1px solid var(--border);
+      padding: 7px 10px; border-radius: 10px;
+    }
+    .color-pick input[type="color"] {
+      width: 32px; height: 32px; border: none; background: none; cursor: pointer;
+    }
+    .color-pick span { font-family: monospace; font-size: 13px; }
+
+    input[type="range"] { width: 100%; accent-color: #5c8aff; }
+
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+    @media (max-width: 480px) { .actions { grid-template-columns: 1fr; } }
+    .btn-main {
+      padding: 12px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; border: 1px solid var(--glow); color: #fff;
+      background: linear-gradient(135deg, #3867ec, #1b96c8);
+      box-shadow: 0 8px 22px rgba(35, 102, 232, 0.35);
+    }
+    .btn-sec {
+      padding: 12px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
+      cursor: pointer; border: 1px solid var(--border); color: var(--text);
+      background: rgba(18, 28, 60, 0.78);
+    }
+    .status-msg {
+      margin-top: 12px; font-size: 12.5px; color: #7ef2d4; min-height: 18px; text-align: center;
+    }
+
+    /* Live Phone Mockup */
+    .phone-wrap { display: flex; flex-direction: column; align-items: center; }
+    .tab-switch { display: flex; gap: 8px; margin-bottom: 12px; }
+    .phone {
+      width: 316px; height: 610px; border-radius: 34px; overflow: hidden;
+      position: relative; border: 3px solid rgba(150, 185, 255, 0.35);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
+      background: #060b16;
+      user-select: none;
+    }
+    .phone-bg {
+      position: absolute; inset: 0; background-size: cover; background-position: center 20%;
+      transition: opacity 0.2s;
+    }
+    .phone-veil { position: absolute; inset: 0; pointer-events: none; transition: background 0.2s; }
+    .phone-ui {
+      position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column;
+      justify-content: space-between; padding: 14px 14px 16px; font-size: 12.5px;
+    }
+    .mock-status { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; opacity: 0.92; }
+    .mock-banner {
+      height: 68px; margin: 8px -14px 0; background: linear-gradient(90deg, rgba(40,210,245,0.55), rgba(130,110,255,0.45));
+      position: relative;
+    }
+    .mock-avatar {
+      width: 62px; height: 62px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.85);
+      background: linear-gradient(135deg, #6ce0ff, #5c8aff);
+      margin-top: -32px; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 20px; color: #081226;
+    }
+    .mock-btn {
+      width: 100%; padding: 8px; border-radius: 9px; text-align: center;
+      font-weight: 700; color: #fff; margin: 10px 0; border: 1px solid rgba(255,255,255,0.35);
+    }
+    .mock-card {
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+    }
+    .mock-card-title { font-weight: 700; font-size: 12.5px; margin-bottom: 2px; }
+    .mock-card-sub { font-size: 11px; opacity: 0.82; }
+    .mock-floatbar {
+      border-radius: 18px; padding: 9px 12px; display: flex; justify-content: space-around;
+      font-size: 10.5px; font-weight: 600; text-align: center;
+    }
+    .mock-header {
+      margin: 6px -14px 8px; padding: 9px 14px; font-weight: 700; display: flex; justify-content: space-between;
+    }
+    .mock-msg { margin-bottom: 10px; }
+    .mock-msg b { font-size: 12.5px; }
+    .mock-msg span { font-size: 10px; opacity: 0.75; margin-left: 6px; }
+    .mock-input {
+      border-radius: 999px; padding: 9px 14px; font-size: 12px; opacity: 0.96;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Sunbird Mobile v3.1 + Neon Glass v6.0</div>
+      <h1>Sunbird Wallpaper & Neon Glass Studio</h1>
+      <p>Tự tạo Plugin hình nền <code>.js</code> (chạy Offline, tự lên khi mở lại app, chống đè chữ khung Chat) và Theme kính mờ viền sáng <code>.theme.css</code> cho Discord Sunbird.</p>
+    </header>
+
+    <div class="quick-bar">
+      <span>Cài nhanh 1 chạm trong <b>Sunbird → Install plugin → From a repository</b>:</span>
+      <code id="repoCode">HoangHaoHanx/sunbird-wallpaper</code>
+      <button class="btn-sm" id="copyRepoBtn">Copy mã Repo</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Chọn Ảnh & Tuỳ Chỉnh Giao Diện</h2>
+
+        <div class="field">
+          <label>Mẫu có sẵn (nhấn để xem thử hoặc lấy làm gốc)</label>
+          <div class="presets">
+            <button class="preset-btn active" data-preset="furina">1. Furina Blue</button>
+            <button class="preset-btn" data-preset="rimuru">2. Rimuru Sky</button>
+            <button class="preset-btn" data-preset="aqua">3. Aqua Violet</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Tải ảnh từ máy của bạn (xử lý 100% ngay trên trình duyệt, không upload đi đâu)</label>
+          <label class="upload-zone" id="dropZone">
+            <input type="file" id="fileInput" accept="image/*" />
+            <div id="uploadLabel"><b>Nhấn để chọn ảnh từ thư viện</b> hoặc kéo thả ảnh vào đây<br/><small>Tự động nén chuẩn màn dọc 840px mượt 60/120fps & trích xuất bảng màu tự động</small></div>
+          </label>
+        </div>
+
+        <div class="field">
+          <label>Hoặc dán link ảnh trực tiếp (https://...)</label>
+          <input type="text" id="urlInput" placeholder="https://files.catbox.moe/... (để trống nếu dùng ảnh tải lên)" />
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Tên file / Tên Theme</label>
+            <input type="text" id="nameInput" value="custom-wallpaper" />
+          </div>
+          <div class="field">
+            <label>Kiểu Kính Mờ</label>
+            <select id="styleSelect">
+              <option value="pop" selected>Kính nổi viền sáng (Dễ nhìn nhất)</option>
+              <option value="ultra">Siêu trong suốt (Kính mỏng)</option>
+              <option value="solid">Kính đậm (Tương phản tối đa)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label>Màu nút nhấn & Viền sáng (Accent)</label>
+            <div class="color-pick">
+              <input type="color" id="accentPicker" value="#3867ec" />
+              <span id="accentHex">#3867EC</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Màu nền kính tối (Glass Tint)</label>
+            <div class="color-pick">
+              <input type="color" id="tintPicker" value="#0a1026" />
+              <span id="tintHex">#0A1026</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Độ dịu ảnh nền: <span id="brightVal">72%</span> (giúp chữ trắng nổi bật trên vùng ảnh sáng)</label>
+          <input type="range" id="brightRange" min="35" max="100" value="72" />
+        </div>
+
+        <div class="actions">
+          <button class="btn-main" id="dlPluginBtn">Tải Plugin .js (Có hình nền)</button>
+          <button class="btn-sec" id="dlCssBtn">Tải lẻ file .theme.css</button>
+        </div>
+        <div class="status-msg" id="statusMsg"></div>
+      </div>
+
+      <div class="card phone-wrap">
+        <h2>2. Xem Trước Trực Tiếp Trên Điện Thoại</h2>
+        <div class="tab-switch">
+          <button class="preset-btn active" id="viewProfileBtn">Trang Profile</button>
+          <button class="preset-btn" id="viewChatBtn">Khung Chat (Đã lọc chữ nền)</button>
+        </div>
+
+        <div class="phone" id="mockPhone">
+          <div class="phone-bg" id="mockBg"></div>
+          <div class="phone-veil" id="mockVeil"></div>
+
+          <!-- Profile Mockup -->
+          <div class="phone-ui" id="profileMock">
+            <div>
+              <div class="mock-status"><span>11:42</span><span>5G · 98%</span></div>
+              <div class="mock-banner"></div>
+              <div class="mock-avatar">S</div>
+              <div style="margin-top:8px">
+                <div style="font-size:17px;font-weight:800">Sunbird User</div>
+                <div style="font-size:11.5px;opacity:0.82">sunbird.glass · Neon Frosted UI</div>
+              </div>
+              <div class="mock-btn" id="mockEditBtn">Edit Profile</div>
+              <div class="mock-card" id="mockCard1">
+                <div class="mock-card-title">Checkpoint 2026</div>
+                <div class="mock-card-sub">Khung thẻ kính mờ viền sáng tách khối rõ nét trên nền ảnh.</div>
+              </div>
+              <div class="mock-card" id="mockCard2">
+                <div class="mock-card-title">Bio</div>
+                <div class="mock-card-sub">Vẫn nhìn xuyên thấy trọn nhân vật phía sau nhưng chữ trắng nổi bật, không bị chìm vào áo trắng!</div>
+              </div>
+            </div>
+            <div class="mock-floatbar" id="mockFloatBar">
+              <div>Quests</div><div>Shop</div><div>Nitro</div><div>Settings</div>
+            </div>
+          </div>
+
+          <!-- Chat Mockup -->
+          <div class="phone-ui hidden" id="chatMock">
+            <div>
+              <div class="mock-status"><span>11:42</span><span>5G · 98%</span></div>
+              <div class="mock-header" id="mockChatHeader">
+                <span>← # trò-chuyện-chung</span><span>🔍</span>
+              </div>
+              <div class="mock-msg">
+                <b id="mockAuthor1">Nyanpa</b><span>Hôm nay lúc 11:40</span>
+                <div>Hết sạch chữ danh sách kênh đè xuyên lên khung chat rồi, nhìn nét căng!</div>
+              </div>
+              <div class="mock-card" id="mockEmbed">
+                <div class="mock-card-title">Sunbird Wallpaper v3.1</div>
+                <div class="mock-card-sub">Tự khởi động 100% khi đóng mở lại app · Xuyên thấu cả Cài đặt & Thanh dưới.</div>
+              </div>
+              <div class="mock-msg">
+                <b id="mockAuthor2">Sunbird User</b><span>Hôm nay lúc 11:42</span>
+                <div>Chữ giờ nhắn với reply đọc rõ mồn một luôn ✨</div>
+              </div>
+            </div>
+            <div class="mock-input" id="mockChatInput">+ Nhắn #trò-chuyện-chung...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RUNTIME_BODY = "  var mountHandle = null;\n  var mountedRootId = null;\n  var chatMountHandle = null;\n  var mountedChatId = null;\n  var learnedChatDepth = 0;\n  var rootHoldRemover = null;\n  var remapRemover = null;\n  var nodeHookRemover = null;\n  var currentBefore = null;\n  var appliedCss = false;\n  var stopped = false;\n  var checkScheduled = false;\n\n  var cfg = phoenix.settings.define({\n    wallpaper: {\n      title: \"Chon hinh nen\",\n      description: \"Doi qua lai giua 3 anh da nen muot (chay offline) hoac link tuy chinh\",\n      type: \"select\",\n      options: [\n        { value: \"furina\", label: \"1. Furina (Xanh duong)\" },\n        { value: \"rimuru\", label: \"2. Rimuru (Xanh da troi)\" },\n        { value: \"aqua\", label: \"3. Aqua Violet (Tim & Xanh ngoc)\" },\n        { value: \"custom\", label: \"4. Link anh tuy chinh ben duoi\" }\n      ],\n      default: \"furina\",\n      onChange: function () { applyAll(false); }\n    },\n    glassStyle: {\n      title: \"Do noi bat & xuyen thau giao dien\",\n      description: \"'Kinh noi vien sang' giu nen xuyen thau nhung tach khoi the, chu va thanh duoi cuc de nhin\",\n      type: \"select\",\n      options: [\n        { value: \"pop\", label: \"Kinh noi vien sang - De nhin nhat (Khuyen dung)\" },\n        { value: \"ultra\", label: \"Sieu trong suot (Kinh mong trong veo)\" },\n        { value: \"solid\", label: \"Kinh dam (Nen the dam hon nua)\" }\n      ],\n      default: \"pop\",\n      onChange: function () { applyAll(false); }\n    },\n    isolateChat: {\n      title: \"Chong chu Danh sach kenh dam xuyen len khung Chat\",\n      description: \"Tu lot rieng 1 lop hinh nen co de toi duoi khung Chat de che sach chu man duoi ma Chat van trong suot\",\n      type: \"switch\",\n      default: true,\n      onChange: function () { refreshChatMask(true); }\n    },\n    wallpaperBrightness: {\n      title: \"Do diu anh nen (giup chu trang noi bat)\",\n      description: \"72% giup vung ao/toc sang cua Rimuru & Furina khong nuot mat chu trang ma anh van ro net\",\n      type: \"select\",\n      options: [\n        { value: \"0.72\", label: \"72% (Khuyen dung - Chu trang noi bat, anh ro dep)\" },\n        { value: \"0.85\", label: \"85% (Anh sang hon)\" },\n        { value: \"1.0\", label: \"100% (Sang goc toi da)\" },\n        { value: \"0.58\", label: \"58% (Diu sau, sieu de doc chu)\" },\n        { value: \"0.35\", label: \"35% (Hop voi che do Phu mo len tren)\" }\n      ],\n      default: \"0.72\",\n      onChange: function () {\n        refreshWallpaper(false);\n        refreshChatMask(false);\n      }\n    },\n    deepGlass: {\n      title: \"Ep trong suot ca trang Cai dat, Sunbird & Thanh duoi\",\n      description: \"Bien nen dac cua Settings, Sunbird, Nitro Profile va Thanh Quests/Settings thanh kinh mo noi khoi\",\n      type: \"switch\",\n      default: true,\n      onChange: function () { applyColorRemap(); }\n    },\n    syncTheme: {\n      title: \"Tu dong dong bo mau Theme theo anh\",\n      description: \"Tu dong nap bang mau kinh noi v6.0 dong bo voi anh dang chon\",\n      type: \"switch\",\n      default: true,\n      onChange: function () { applySyncedTheme(); }\n    },\n    layerMode: {\n      title: \"Vi tri lop anh nen\",\n      type: \"select\",\n      options: [\n        { value: \"behind\", label: \"Nam duoi nen giao dien (Mac dinh - Chu sac net 100%)\" },\n        { value: \"overlay\", label: \"Phu mo len tren (Khong chan cam ung)\" }\n      ],\n      default: \"behind\",\n      onChange: function () { applyAll(true); }\n    },\n    scaleMode: {\n      title: \"Kieu can khung anh\",\n      type: \"select\",\n      options: [\n        { value: \"cover\", label: \"Cover (Phu kin toan man hinh)\" },\n        { value: \"fill\", label: \"Fill (Keo khit khung)\" },\n        { value: \"fit\", label: \"Fit (Giu nguyen ti le)\" }\n      ],\n      default: \"cover\",\n      onChange: function () {\n        refreshWallpaper(false);\n        refreshChatMask(false);\n      }\n    },\n    customUrl: {\n      title: \"Link anh tuy chinh (https://...)\",\n      description: \"Chi dung khi muc Chon hinh nen dat la '4. Link anh tuy chinh'\",\n      type: \"text\",\n      default: \"\",\n      onChange: function () {\n        if (cfg.wallpaper === \"custom\") {\n          refreshWallpaper(false);\n          refreshChatMask(false);\n        }\n      }\n    }\n  });\n\n  function clampByte(n) {\n    return n < 0 ? 0 : (n > 255 ? 255 : (n | 0));\n  }\n\n  function packArgb(a, r, g, b) {\n    return ((clampByte(a) << 24) | (clampByte(r) << 16) | (clampByte(g) << 8) | clampByte(b)) >>> 0;\n  }\n\n  function activeKey() {\n    var pick = cfg.wallpaper || \"furina\";\n    return TINT_RGB[pick] ? pick : \"furina\";\n  }\n\n  function resolveUri() {\n    var pick = cfg.wallpaper || \"furina\";\n    if (pick === \"custom\") {\n      var u = (cfg.customUrl || \"\").trim();\n      return u.length > 0 ? u : (WALLPAPERS.furina || \"\");\n    }\n    return WALLPAPERS[pick] || WALLPAPERS.furina || \"\";\n  }\n\n  function resolveOpacity() {\n    var raw = parseFloat(cfg.wallpaperBrightness || \"0.72\");\n    if (isNaN(raw) || raw < 0.05 || raw > 1.0) raw = 0.72;\n    if (cfg.layerMode === \"overlay\" && raw > 0.45) return 0.28;\n    return raw;\n  }\n\n  function solidBackdropArgb() {\n    // Dedicated non-stock RGB so remapColors never turns this opaque backing translucent!\n    var b = BASE_RGB[activeKey()] || [7, 11, 27];\n    return packArgb(255, b[0], b[1], b[2]);\n  }\n\n  function chatVeilArgb() {\n    // Dedicated non-stock translucent dark glass veil over the Chat wallpaper so bright white\n    // anime backgrounds (Rimuru/Aqua) turn rich cool dark-slate and timestamps/replies pop!\n    var b = BASE_RGB[activeKey()] || [7, 11, 27];\n    var style = cfg.glassStyle || \"pop\";\n    var veilAlpha = style === \"ultra\" ? 0x52 : (style === \"solid\" ? 0x92 : 0x74);\n    return packArgb(veilAlpha, b[0] + 2, b[1] + 4, b[2] + 7);\n  }\n\n  function buildNode(withSolidBase, withGlassVeil) {\n    var uri = resolveUri();\n    var op = resolveOpacity();\n    var sc = cfg.scaleMode || \"cover\";\n    var wrapperProps = {\n      absolute: true,\n      width: \"fill\",\n      height: \"fill\",\n      pointerEvents: \"none\",\n      accessible: false,\n      accessibilityHidden: true\n    };\n    if (withSolidBase && cfg.layerMode === \"behind\") {\n      wrapperProps.background = solidBackdropArgb();\n    }\n    var kids = [\n      {\n        kind: \"image\",\n        props: {\n          uri: uri,\n          width: \"fill\",\n          height: \"fill\",\n          scale: sc,\n          opacity: op,\n          pointerEvents: \"none\",\n          accessible: false,\n          accessibilityHidden: true\n        }\n      }\n    ];\n    if (withGlassVeil && cfg.layerMode === \"behind\") {\n      kids.push({\n        kind: \"view\",\n        props: {\n          absolute: true,\n          width: \"fill\",\n          height: \"fill\",\n          background: chatVeilArgb(),\n          pointerEvents: \"none\",\n          accessible: false,\n          accessibilityHidden: true\n        }\n      });\n    }\n    return {\n      kind: \"view\",\n      props: wrapperProps,\n      children: kids\n    };\n  }\n\n  function clearRemap() {\n    if (remapRemover) {\n      try { remapRemover(); } catch (_) {}\n      remapRemover = null;\n    }\n  }\n\n  function applyColorRemap() {\n    clearRemap();\n    if (stopped || !phoenix.ui || typeof phoenix.ui.remapColors !== \"function\") return;\n    if (!cfg.deepGlass || cfg.layerMode === \"overlay\") return;\n\n    var rgb = TINT_RGB[activeKey()] || [10, 16, 38];\n    var style = cfg.glassStyle || \"pop\";\n    var pageAlpha = style === \"ultra\" ? 0x3E : (style === \"solid\" ? 0x72 : 0x4E);\n    var barAlpha = style === \"ultra\" ? 0x58 : (style === \"solid\" ? 0x9E : 0x82);\n    var rowAlpha = style === \"ultra\" ? 0x50 : (style === \"solid\" ? 0x96 : 0x7A);\n    var scrimAlpha = 0x28;\n\n    var glassPage = packArgb(pageAlpha, rgb[0], rgb[1], rgb[2]);\n    var glassBar = packArgb(barAlpha, rgb[0] + 5, rgb[1] + 9, rgb[2] + 18);\n    var glassRow = packArgb(rowAlpha, rgb[0] + 10, rgb[1] + 16, rgb[2] + 28);\n    var glassScrim = packArgb(scrimAlpha, rgb[0], rgb[1], rgb[2]);\n    var clearOverlay = packArgb(0x22, rgb[0], rgb[1], rgb[2]);\n\n    var pairs = [\n      // Discord & Sunbird Settings / Sheet / Page base dark surfaces -> see-through canvas\n      [0xFF242429 >>> 0, glassPage],\n      [0xFF202024 >>> 0, glassPage],\n      [0xFF1A1A1E >>> 0, glassPage],\n      [0xFF121214 >>> 0, glassPage],\n      [0xFF0F1014 >>> 0, glassPage],\n      [0xFF0C0C0D >>> 0, glassPage],\n      [0xFF0A0A0C >>> 0, glassPage],\n      [0xFF17181B >>> 0, glassPage],\n      [0xFF131318 >>> 0, glassPage],\n      [0xFF111214 >>> 0, glassPage],\n      [0xFF18191C >>> 0, glassPage],\n      [0xFF1E1F22 >>> 0, glassPage],\n      [0xFF232428 >>> 0, glassPage],\n      [0xFF2B2D31 >>> 0, glassPage],\n      [0xFF313338 >>> 0, glassPage],\n      [0xFF36373E >>> 0, glassPage],\n      [0xFF323339 >>> 0, glassPage],\n      [0xFF2C2D32 >>> 0, glassPage],\n      // Sunbird Settings cards/rows (345479071 = 0x1497979F) -> frosted pop cards!\n      [0x1497979F >>> 0, glassRow],\n      [0x1F97979F >>> 0, glassBar],\n      // Floating bar & Android blur fallbacks -> distinct frosted glass pill!\n      [0xFF393A41 >>> 0, glassBar],\n      [0xFF3C3D45 >>> 0, glassBar],\n      [0xFF3F4048 >>> 0, glassBar],\n      [0xFF383A40 >>> 0, glassBar],\n      [0xF51E1F22 >>> 0, glassBar],\n      [0xF51A1B1E >>> 0, glassBar],\n      [0xF5212229 >>> 0, glassBar],\n      [0xF52C2D35 >>> 0, glassBar],\n      [0xF9232428 >>> 0, glassBar],\n      [0xF2000000 >>> 0, glassBar],\n      // Heavy black Nitro profile overlays & sheet scrims -> subtle contrast veil\n      [0xCC000000 >>> 0, clearOverlay],\n      [0x99000000 >>> 0, clearOverlay],\n      [0x73000000 >>> 0, glassRow],\n      [0x800C0C0D >>> 0, glassScrim],\n      [0x800F1014 >>> 0, glassScrim],\n      // Light mode opaque page surfaces (never touching 0xFFFFFFFF white text!)\n      [0xFFFBFBFB >>> 0, packArgb(pageAlpha, 240, 246, 255)],\n      [0xFFF3F3F4 >>> 0, packArgb(pageAlpha, 232, 240, 255)],\n      [0xFFF9F9F9 >>> 0, packArgb(pageAlpha, 238, 245, 255)],\n      [0xFFF2F3F5 >>> 0, packArgb(pageAlpha, 235, 242, 255)],\n      [0xF9DBDEE1 >>> 0, packArgb(barAlpha, 235, 242, 255)],\n      [0xF541434A >>> 0, packArgb(barAlpha, 230, 238, 255)]\n    ];\n\n    try {\n      remapRemover = phoenix.ui.remapColors({ argb: pairs });\n    } catch (e) {\n      phoenix.log.warn(\"remapColors skipped: \" + e);\n    }\n  }\n\n  function clearRootHold() {\n    if (rootHoldRemover) {\n      try { rootHoldRemover(); } catch (_) {}\n      rootHoldRemover = null;\n    }\n  }\n\n  function ensureRootTransparent(rootId) {\n    clearRootHold();\n    if (cfg.layerMode !== \"behind\" || rootId === null) return;\n    if (phoenix.ui && typeof phoenix.ui.holdProps === \"function\") {\n      try {\n        rootHoldRemover = phoenix.ui.holdProps(rootId, { background: 0 });\n      } catch (_) {}\n    }\n  }\n\n  function applySyncedTheme() {\n    if (!phoenix.themes || typeof phoenix.themes.setCss !== \"function\") return;\n    if (!cfg.syncTheme) {\n      if (appliedCss && typeof phoenix.themes.clear === \"function\") {\n        try { phoenix.themes.clear(); } catch (_) {}\n        appliedCss = false;\n      }\n      return;\n    }\n    var preset = THEMES_BY_PRESET[cfg.glassStyle || \"pop\"] || THEMES_BY_PRESET.pop;\n    var css = preset[activeKey()] || preset.furina;\n    if (css) {\n      try {\n        phoenix.themes.setCss(css);\n        appliedCss = true;\n      } catch (e) {\n        phoenix.log.warn(\"setCss failed: \" + e);\n      }\n    }\n  }\n\n  function unmountWallpaper() {\n    if (mountHandle) {\n      try { mountHandle(); } catch (_) {}\n      mountHandle = null;\n    }\n    mountedRootId = null;\n    currentBefore = null;\n  }\n\n  function unmountChatMask() {\n    if (chatMountHandle) {\n      try { chatMountHandle(); } catch (_) {}\n      chatMountHandle = null;\n    }\n    mountedChatId = null;\n  }\n\n  function isNodeLive(id) {\n    if (id === null || !phoenix.ui || typeof phoenix.ui.node !== \"function\") return false;\n    return phoenix.ui.node(id) !== null;\n  }\n\n  // Finds the FULL-SCREEN Chat Page container (enclosing BOTH the top Chat Header AND Messages + Composer,\n  // starting at y=0 top of the screen so there is zero header bleed and zero horizontal hair cut!)\n  function findChatPaneId(rootId) {\n    if (!phoenix.ui || typeof phoenix.ui.find !== \"function\" || typeof phoenix.ui.node !== \"function\") {\n      return null;\n    }\n    var comps = phoenix.ui.find(\"composer.expressions\");\n    if (!comps || comps.length === 0) {\n      comps = phoenix.ui.find(\"composer\");\n    }\n    if (!comps || comps.length === 0) return null;\n\n    var compId = comps[comps.length - 1];\n    // Ancestor chain from compId up to rootId: [compId (0), p1 (1), ..., rootId (N-1)]\n    var chain = [];\n    var indexMap = {};\n    var cur = compId;\n    var guard = 0;\n    while (cur !== null && cur !== undefined && guard < 45) {\n      indexMap[cur] = chain.length;\n      chain.push(cur);\n      if (cur === rootId) break;\n      var info = phoenix.ui.node(cur);\n      cur = info ? info.parent : null;\n      guard += 1;\n    }\n    if (chain.length < 4 || chain[chain.length - 1] !== rootId) return null;\n\n    // Mark shared ancestors that also hold DM rows / Guild-Channel drawer items as forbidden\n    var forbidden = {};\n    forbidden[rootId] = true;\n    var dmRows = phoenix.ui.find({ prefix: \"dm.row:\" });\n    if (dmRows && dmRows.length > 0) {\n      for (var d = 0; d < dmRows.length && d < 3; d++) {\n        var dCur = dmRows[d];\n        var dGuard = 0;\n        while (dCur !== null && dCur !== undefined && dGuard < 45) {\n          if (indexMap[dCur] !== undefined) forbidden[dCur] = true;\n          var dInfo = phoenix.ui.node(dCur);\n          dCur = dInfo ? dInfo.parent : null;\n          dGuard += 1;\n        }\n      }\n    }\n\n    // Step 1: Locate innerChatBox = LCA(composer, message.*) (the sub-container below the Chat Header)\n    var innerIdx = -1;\n    var msgs = phoenix.ui.find({ prefix: \"message.\" });\n    if (!msgs || msgs.length === 0) {\n      msgs = phoenix.ui.find(\"message-row\");\n    }\n    if (msgs && msgs.length > 0) {\n      var mCur = msgs[0];\n      var mGuard = 0;\n      while (mCur !== null && mCur !== undefined && mGuard < 45) {\n        if (indexMap[mCur] !== undefined) {\n          if (!forbidden[mCur] && indexMap[mCur] < chain.length - 2) {\n            innerIdx = indexMap[mCur];\n          }\n          break;\n        }\n        var mInfo = phoenix.ui.node(mCur);\n        mCur = mInfo ? mInfo.parent : null;\n        mGuard += 1;\n      }\n    }\n\n    // Step 2: Primary target = deepest LCA(composer, Chat Header's \"search.entry\" or \"Back\")\n    // strictly ABOVE innerIdx (so it includes the top Chat Header all the way to y=0!)\n    // and strictly BELOW any shared drawer/navigator parent!\n    var headerAnchors = [];\n    var searches = phoenix.ui.find(\"search.entry\");\n    if (searches && searches.length > 0) {\n      for (var i = 0; i < searches.length; i++) headerAnchors.push(searches[i]);\n    }\n    var backs = phoenix.ui.find(\"Back\");\n    if (backs && backs.length > 0) {\n      for (var b = 0; b < backs.length; b++) headerAnchors.push(backs[b]);\n    }\n\n    var minAllowedIdx = innerIdx >= 0 ? (innerIdx + 1) : 2;\n    var bestHeaderLcaIdx = 9999;\n    for (var h = 0; h < headerAnchors.length; h++) {\n      var hCur = headerAnchors[h];\n      var hGuard = 0;\n      while (hCur !== null && hCur !== undefined && hGuard < 45) {\n        var idx = indexMap[hCur];\n        if (idx !== undefined) {\n          if (!forbidden[hCur] && idx >= minAllowedIdx && idx < chain.length - 2 && idx < bestHeaderLcaIdx) {\n            bestHeaderLcaIdx = idx;\n          }\n          break;\n        }\n        var hInfo = phoenix.ui.node(hCur);\n        hCur = hInfo ? hInfo.parent : null;\n        hGuard += 1;\n      }\n    }\n\n    if (bestHeaderLcaIdx < 9999) {\n      learnedChatDepth = (chain.length - 1) - bestHeaderLcaIdx;\n      return chain[bestHeaderLcaIdx];\n    }\n\n    // Step 3: If header anchor wasn't matched, step 1 level up from innerChatBox ([chatHeader, innerChatBox])\n    if (innerIdx >= 0 && innerIdx + 1 < chain.length - 2 && !forbidden[chain[innerIdx + 1]]) {\n      learnedChatDepth = (chain.length - 1) - (innerIdx + 1);\n      return chain[innerIdx + 1];\n    }\n\n    if (learnedChatDepth >= 2 && learnedChatDepth < chain.length - 1) {\n      var candidate = chain[(chain.length - 1) - learnedChatDepth];\n      if (!forbidden[candidate]) return candidate;\n    }\n    return null;\n  }\n\n  function refreshChatMask(forceRemount) {\n    if (stopped || !cfg.isolateChat || cfg.layerMode !== \"behind\") {\n      unmountChatMask();\n      return;\n    }\n    if (!phoenix.ui || typeof phoenix.ui.mount !== \"function\" || typeof phoenix.ui.root !== \"function\") {\n      return;\n    }\n    var uri = resolveUri();\n    var rootId = phoenix.ui.root();\n    if (!uri || rootId === null) {\n      unmountChatMask();\n      return;\n    }\n\n    var chatId = findChatPaneId(rootId);\n    if (chatId === null) {\n      if (mountedChatId !== null && !isNodeLive(mountedChatId)) {\n        unmountChatMask();\n      }\n      return;\n    }\n\n    var tree = buildNode(true, true);\n    if (!forceRemount && chatMountHandle && mountedChatId === chatId && isNodeLive(chatId) && typeof chatMountHandle.update === \"function\") {\n      try {\n        chatMountHandle.update(tree);\n        return;\n      } catch (_) {\n        unmountChatMask();\n      }\n    } else {\n      unmountChatMask();\n    }\n\n    try {\n      chatMountHandle = phoenix.ui.mount(chatId, tree, { before: \"start\" });\n      mountedChatId = chatId;\n    } catch (e) {\n      unmountChatMask();\n      phoenix.log.warn(\"chat mask mount skipped: \" + e);\n    }\n  }\n\n  function refreshWallpaper(forceRemount) {\n    if (stopped || !phoenix.ui || typeof phoenix.ui.mount !== \"function\") return;\n    var uri = resolveUri();\n    if (!uri) {\n      unmountWallpaper();\n      unmountChatMask();\n      clearRootHold();\n      return;\n    }\n\n    var rootId = typeof phoenix.ui.root === \"function\" ? phoenix.ui.root() : null;\n    if (rootId === null) return;\n\n    var targetBefore = cfg.layerMode === \"overlay\" ? \"end\" : \"start\";\n    var tree = buildNode(cfg.layerMode === \"behind\", false);\n    var alive = mountHandle !== null && mountedRootId === rootId && isNodeLive(rootId);\n\n    if (!forceRemount && alive && currentBefore === targetBefore && typeof mountHandle.update === \"function\") {\n      try {\n        mountHandle.update(tree);\n        return;\n      } catch (_) {\n        unmountWallpaper();\n      }\n    } else {\n      unmountWallpaper();\n    }\n\n    try {\n      mountHandle = phoenix.ui.mount(\"root\", tree, { before: targetBefore });\n      mountedRootId = rootId;\n      currentBefore = targetBefore;\n      ensureRootTransparent(rootId);\n    } catch (e) {\n      clearRootHold();\n      phoenix.log.error(\"mount wallpaper failed: \" + e);\n    }\n  }\n\n  function applyAll(forceRemount) {\n    applySyncedTheme();\n    applyColorRemap();\n    refreshWallpaper(forceRemount);\n    refreshChatMask(forceRemount);\n  }\n\n  function scheduleCheck() {\n    if (stopped || checkScheduled) return;\n    checkScheduled = true;\n    phoenix.sleep(60).then(function () {\n      checkScheduled = false;\n      if (stopped || !phoenix.ui || typeof phoenix.ui.root !== \"function\") return;\n      var r = phoenix.ui.root();\n      if (r === null) return;\n      if (mountHandle === null || mountedRootId !== r || !isNodeLive(r)) {\n        refreshWallpaper(true);\n      }\n      if (cfg.isolateChat && cfg.layerMode === \"behind\") {\n        var chatId = findChatPaneId(r);\n        if (chatId !== null && (chatMountHandle === null || mountedChatId !== chatId || !isNodeLive(chatId))) {\n          refreshChatMask(true);\n        }\n      }\n    });\n  }\n\n  // Synchronous cold-boot activation: ensures ACTIVE=true before frame #1!\n  applySyncedTheme();\n  applyColorRemap();\n\n  if (phoenix.ui && typeof phoenix.ui.onNode === \"function\") {\n    try {\n      nodeHookRemover = phoenix.ui.onNode({ prefix: \"\" }, function (node) {\n        if (stopped) return;\n        var aid = node && node.accessibilityId ? node.accessibilityId : \"\";\n        if (\n          mountHandle === null ||\n          aid === \"composer\" ||\n          aid === \"composer.expressions\" ||\n          aid === \"search.entry\" ||\n          aid.indexOf(\"message.\") === 0\n        ) {\n          scheduleCheck();\n        }\n      });\n    } catch (e) {\n      phoenix.log.warn(\"onNode hook skipped: \" + e);\n    }\n  }\n\n  async function watchdog() {\n    var fastChecks = 0;\n    while (!stopped) {\n      if (phoenix.ui && typeof phoenix.ui.root === \"function\") {\n        var r = phoenix.ui.root();\n        if (r !== null) {\n          if (mountHandle === null || mountedRootId !== r || !isNodeLive(r)) {\n            refreshWallpaper(true);\n          }\n          if (cfg.isolateChat && cfg.layerMode === \"behind\") {\n            var chatId = findChatPaneId(r);\n            if (chatId !== null && (chatMountHandle === null || mountedChatId !== chatId || !isNodeLive(chatId))) {\n              refreshChatMask(true);\n            }\n          }\n        }\n      }\n      fastChecks += 1;\n      await phoenix.sleep(fastChecks < 25 ? 200 : 1800);\n    }\n  }\n\n  phoenix.onUnload(function () {\n    stopped = true;\n    if (nodeHookRemover) {\n      try { nodeHookRemover(); } catch (_) {}\n      nodeHookRemover = null;\n    }\n    unmountChatMask();\n    unmountWallpaper();\n    clearRootHold();\n    clearRemap();\n    if (appliedCss && phoenix.themes && typeof phoenix.themes.clear === \"function\") {\n      try { phoenix.themes.clear(); } catch (_) {}\n    }\n  });\n\n  refreshWallpaper(true);\n  refreshChatMask(true);\n  watchdog();\n})();";
+
+    const PRESETS = {
+      furina: {
+        name: "furina-wallpaper",
+        url: "assets/wallpapers/furina.jpg",
+        accent: "#3867ec",
+        tint: "#0a1026",
+        brightness: 72
+      },
+      rimuru: {
+        name: "rimuru-wallpaper",
+        url: "assets/wallpapers/rimuru.jpg",
+        accent: "#0e84b8",
+        tint: "#081422",
+        brightness: 72
+      },
+      aqua: {
+        name: "aqua-violet-wallpaper",
+        url: "assets/wallpapers/aqua.jpg",
+        accent: "#118c76",
+        tint: "#120c22",
+        brightness: 72
+      }
+    };
+
+    let currentDataUri = "";
+    let activePreset = "furina";
+
+    const $ = (id) => document.getElementById(id);
+
+    function hexToRgb(hex) {
+      const clean = hex.replace("#", "");
+      const num = parseInt(clean.length === 3 ? clean.split("").map(c => c + c).join("") : clean, 16);
+      return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+    }
+
+    function rgbToHex(r, g, b) {
+      return "#" + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
+    }
+
+    function shiftColor(rgb, amt) {
+      return rgb.map(c => Math.max(0, Math.min(255, Math.round(c + amt))));
+    }
+
+    function rgbaStr(rgb, a) {
+      return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${a.toFixed(2)})`;
+    }
+
+    function buildSunbirdCss(themeName, accentHex, tintHex, alphaScale) {
+      const sc = (a) => Math.max(0.04, Math.min(0.90, a * alphaScale));
+      const acc = hexToRgb(accentHex);
+      const base1 = hexToRgb(tintHex);
+      const base0 = shiftColor(base1, -6);
+      const base2 = shiftColor(base1, 10);
+      const base3 = shiftColor(base1, 24);
+      const glow = shiftColor(acc, 68);
+      const glowHex = rgbToHex(glow[0], glow[1], glow[2]);
+      const hoverHex = rgbToHex(...shiftColor(acc, -18));
+
+      const dark = {
+        "--bg-tertiary": rgbaStr(base0, sc(0.26)),
+        "--bg-secondary": rgbaStr(base1, sc(0.30)),
+        "--bg-primary": rgbaStr(base2, sc(0.28)),
+        "--bg-elevated": rgbaStr(base3, sc(0.54)),
+        "--accent-color": accentHex,
+        "--text-normal": "#F2F6FF",
+        "--text-muted": "#9EB4E0",
+        "--ui-border-color": rgbaStr(glow, 0.44),
+        "--background-base-lowest": rgbaStr(base0, sc(0.24)),
+        "--background-base-lower": rgbaStr(base1, sc(0.28)),
+        "--background-base-low": rgbaStr(base2, sc(0.26)),
+        "--background-secondary-alt": rgbaStr(base1, sc(0.42)),
+        "--background-surface-high": rgbaStr(base2, sc(0.52)),
+        "--background-surface-highest": rgbaStr(base3, sc(0.58)),
+        "--bg-surface-raised": rgbaStr(base2, sc(0.52)),
+        "--background-accent": rgbaStr(base3, sc(0.56)),
+        "--background-brand": accentHex,
+        "--background-code": rgbaStr(base0, 0.62),
+        "--background-mod-subtle": rgbaStr(base2, 0.36),
+        "--background-mod-normal": rgbaStr(base3, 0.46),
+        "--background-mod-strong": rgbaStr(acc, 0.34),
+        "--background-mod-muted": rgbaStr(base1, 0.28),
+        "--background-scrim": rgbaStr(base0, sc(0.24)),
+        "--background-scrim-lightbox": rgbaStr(base0, 0.84),
+        "--mobile-background-scrim-opaque": rgbaStr(base0, sc(0.26)),
+        "--channel-background-default": rgbaStr(base0, sc(0.28)),
+        "--standalone-channel-content-background": rgbaStr(base0, sc(0.28)),
+        "--standalone-channel-header-border": rgbaStr(glow, 0.46),
+        "--panel-bg": rgbaStr(base1, sc(0.32)),
+        "--modal-background": rgbaStr(base0, sc(0.34)),
+        "--modal-footer-background": rgbaStr(base1, sc(0.46)),
+        "--mobile-actionsheet-background": rgbaStr(base1, sc(0.44)),
+        "--mobile-actionsheet-gradient-background-default": rgbaStr(base1, sc(0.44)),
+        "--mobile-alert-background-default": rgbaStr(base2, sc(0.72)),
+        "--mobile-toast-background-default": rgbaStr(base2, sc(0.76)),
+        "--mobile-floatingbar-background": rgbaStr(base1, sc(0.50)),
+        "--mobile-floatingbar-background-higher": rgbaStr(base2, sc(0.54)),
+        "--mobile-floatingbar-background-nameplate": rgbaStr(base1, sc(0.52)),
+        "--mobile-floatingbar-background-scrim": rgbaStr(base0, 0.04),
+        "--blur-fallback": rgbaStr(base1, sc(0.50)),
+        "--blur-fallback-pressed": rgbaStr(base3, sc(0.62)),
+        "--legacy-blur-fallback-default": rgbaStr(base1, sc(0.50)),
+        "--legacy-blur-fallback-ultra-thin": rgbaStr(base1, sc(0.38)),
+        "--legacy-android-blur-overlay-default": rgbaStr(base1, sc(0.46)),
+        "--legacy-android-blur-overlay-ultra-thin": rgbaStr(base1, sc(0.30)),
+        "--theme-locked-blur-fallback": rgbaStr(base1, sc(0.50)),
+        "--voice-video-video-tile-blur-fallback": rgbaStr(base1, sc(0.48)),
+        "--user-profile-container-background": rgbaStr(base0, sc(0.24)),
+        "--user-profile-gradient-background": rgbaStr(base0, sc(0.20)),
+        "--user-profile-about-me-heading-text": "#FFFFFF",
+        "--profile-gradient-overlay": rgbaStr(base0, 0.14),
+        "--profile-gradient-overlay-synced-with-user-theme": rgbaStr(base0, 0.14),
+        "--profile-gradient-section-box": rgbaStr(base1, sc(0.54)),
+        "--profile-gradient-note-background": rgbaStr(base1, sc(0.54)),
+        "--profile-gradient-role-pill-background": rgbaStr(base2, sc(0.60)),
+        "--profile-gradient-role-pill-border": rgbaStr(glow, 0.50),
+        "--custom-status-bubble-bg": rgbaStr(base1, sc(0.62)),
+        "--chat-banner-bg": rgbaStr(base1, sc(0.58)),
+        "--chat-border": rgbaStr(glow, 0.44),
+        "--app-frame-border": rgbaStr(glow, 0.44),
+        "--android-navigation-bar-background": rgbaStr(base0, sc(0.32)),
+        "--mobile-guildbar-icon-background-default": rgbaStr(base2, sc(0.56)),
+        "--mobile-header-border": rgbaStr(glow, 0.48),
+        "--mobile-header-icon-default": "#FFFFFF",
+        "--navigator-header-tint": "#FFFFFF",
+        "--mobile-text-heading-primary": "#FFFFFF",
+        "--mobile-channel-item-background-selected": rgbaStr(acc, 0.38),
+        "--channeltextarea-background": rgbaStr(base1, sc(0.60)),
+        "--chat-input-background": rgbaStr(base1, sc(0.60)),
+        "--mobile-chatinput-background-default": rgbaStr(base1, sc(0.60)),
+        "--mobile-chatinput-background-active": rgbaStr(base2, sc(0.70)),
+        "--mobile-chatinput-border-default": rgbaStr(glow, 0.52),
+        "--mobile-chatinput-border-active": glowHex,
+        "--chat-input-send-button-active-background": accentHex,
+        "--chat-input-send-button-icon-active-tint": "#FFFFFF",
+        "--card-background-default": rgbaStr(base1, sc(0.54)),
+        "--card-border-default": rgbaStr(glow, 0.48),
+        "--card-secondary-bg": rgbaStr(base1, sc(0.48)),
+        "--tablerow-background-default": rgbaStr(base1, sc(0.54)),
+        "--tablerow-background-pressed": rgbaStr(base3, sc(0.66)),
+        "--tablerow-icon-color-default": glowHex,
+        "--embed-background": rgbaStr(base1, sc(0.58)),
+        "--mobile-embed-background-default": rgbaStr(base1, sc(0.58)),
+        "--mention-foreground": glowHex,
+        "--mention-background": rgbaStr(acc, 0.34),
+        "--reaction-background-default": rgbaStr(base1, sc(0.56)),
+        "--reaction-border-default": rgbaStr(glow, 0.44),
+        "--reaction-background-reacted-default": rgbaStr(acc, 0.36),
+        "--reaction-border-reacted-default": glowHex,
+        "--text-default": "#F2F6FF",
+        "--text-strong": "#FFFFFF",
+        "--text-subtle": "#D0DCFA",
+        "--text-brand": glowHex,
+        "--text-link": glowHex,
+        "--redesign-channel-name-text": "#FFFFFF",
+        "--channel-icon": glowHex,
+        "--icon-default": "#FFFFFF",
+        "--icon-strong": "#FFFFFF",
+        "--icon-brand": glowHex,
+        "--control-primary-background-default": accentHex,
+        "--control-primary-background-active": hoverHex,
+        "--control-primary-text-default": "#FFFFFF",
+        "--control-secondary-background-default": rgbaStr(base2, sc(0.58)),
+        "--control-secondary-border-default": rgbaStr(glow, 0.48),
+        "--switch-background-selected-default": accentHex,
+        "--checkbox-background-selected-default": accentHex,
+        "--slider-indicator-background": glowHex,
+        "--input-background-default": rgbaStr(base1, sc(0.58)),
+        "--input-border-default": rgbaStr(glow, 0.48),
+        "--input-border-active": glowHex,
+        "--border-subtle": rgbaStr(glow, 0.40),
+        "--border-normal": rgbaStr(glow, 0.48),
+        "--border-strong": rgbaStr(glow, 0.64)
+      };
+
+      const light = {
+        "--bg-tertiary": "rgba(220, 232, 255, 0.34)",
+        "--bg-secondary": "rgba(232, 240, 255, 0.40)",
+        "--bg-primary": "rgba(244, 248, 255, 0.36)",
+        "--bg-elevated": "rgba(255, 255, 255, 0.66)",
+        "--accent-color": accentHex,
+        "--text-normal": "#121E42",
+        "--text-muted": "#4B5F94",
+        "--ui-border-color": rgbaStr(acc, 0.38),
+        "--card-background-default": "rgba(255, 255, 255, 0.62)",
+        "--tablerow-background-default": "rgba(255, 255, 255, 0.62)",
+        "--mobile-floatingbar-background": "rgba(242, 247, 255, 0.64)",
+        "--blur-fallback": "rgba(242, 247, 255, 0.64)",
+        "--modal-background": "rgba(240, 245, 255, 0.44)",
+        "--mobile-actionsheet-background": "rgba(244, 248, 255, 0.52)",
+        "--control-primary-background-default": accentHex,
+        "--control-primary-text-default": "#FFFFFF"
+      };
+
+      let out = `/**\n * @name ${themeName} (Sunbird Neon Glass)\n * @author Sunbird Wallpaper Studio\n * @version 6.0.0\n * @description Generated by Sunbird Wallpaper & Neon Glass Studio\n */\n\n.theme-dark {\n`;
+      for (const [k, v] of Object.entries(dark)) out += `    ${k}: ${v};\n`;
+      out += `}\n\n.theme-light {\n`;
+      for (const [k, v] of Object.entries(light)) out += `    ${k}: ${v};\n`;
+      out += `}\n`;
+      return out;
+    }
+
+    function activeImageSrc() {
+      const customUrl = $("urlInput").value.trim();
+      if (customUrl) return customUrl;
+      if (currentDataUri) return currentDataUri;
+      return PRESETS[activePreset].url;
+    }
+
+    function updatePreview() {
+      const accent = $("accentPicker").value;
+      const tint = $("tintPicker").value;
+      const bright = parseInt($("brightRange").value, 10) / 100;
+      const style = $("styleSelect").value;
+      const scale = style === "ultra" ? 0.72 : (style === "solid" ? 1.28 : 1.0);
+
+      $("accentHex").textContent = accent.toUpperCase();
+      $("tintHex").textContent = tint.toUpperCase();
+      $("brightVal").textContent = Math.round(bright * 100) + "%";
+
+      const accRgb = hexToRgb(accent);
+      const glowRgb = shiftColor(accRgb, 68);
+      const tintRgb = hexToRgb(tint);
+      const base0 = shiftColor(tintRgb, -4);
+
+      $("mockPhone").style.backgroundColor = rgbToHex(...base0);
+      $("mockBg").style.backgroundImage = `url("${activeImageSrc()}")`;
+      $("mockBg").style.opacity = bright;
+
+      const veilAlpha = Math.min(0.75, 0.24 * scale);
+      $("mockVeil").style.background = rgbaStr(tintRgb, veilAlpha);
+
+      const cardBg = rgbaStr(tintRgb, Math.min(0.85, 0.54 * scale));
+      const cardBorder = `1px solid ${rgbaStr(glowRgb, 0.52)}`;
+
+      $("mockEditBtn").style.background = accent;
+      $("mockEditBtn").style.borderColor = rgbToHex(...glowRgb);
+
+      for (const id of ["mockCard1", "mockCard2", "mockFloatBar", "mockEmbed", "mockChatInput"]) {
+        $(id).style.background = cardBg;
+        $(id).style.border = cardBorder;
+      }
+      $("mockChatHeader").style.background = rgbaStr(tintRgb, Math.min(0.88, 0.58 * scale));
+      $("mockChatHeader").style.borderBottom = cardBorder;
+      $("mockAuthor1").style.color = rgbToHex(...glowRgb);
+      $("mockAuthor2").style.color = "#ffffff";
+    }
+
+    function extractColorsFromImage(img) {
+      const c = document.createElement("canvas");
+      c.width = 48; c.height = 48;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(img, 0, 0, 48, 48);
+      const data = ctx.getImageData(0, 0, 48, 48).data;
+      let bestSat = -1, bestRgb = [56, 103, 236];
+      let rSum = 0, gSum = 0, bSum = 0, cnt = 0;
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        const lum = (max + min) / 2;
+        const sat = max === min ? 0 : (max - min) / (255 - Math.abs(2 * lum - 255) + 1);
+        rSum += r; gSum += g; bSum += b; cnt++;
+        if (sat > bestSat && lum > 55 && lum < 210) {
+          bestSat = sat;
+          bestRgb = [r, g, b];
+        }
+      }
+      // Ensure button accent is dark enough for crisp white text
+      const lum = 0.299 * bestRgb[0] + 0.587 * bestRgb[1] + 0.114 * bestRgb[2];
+      if (lum > 145) {
+        const f = 135 / lum;
+        bestRgb = bestRgb.map(v => Math.round(v * f));
+      }
+      const tintRgb = [
+        Math.max(5, Math.min(26, Math.round((rSum / cnt) * 0.11))),
+        Math.max(7, Math.min(28, Math.round((gSum / cnt) * 0.12))),
+        Math.max(14, Math.min(44, Math.round((bSum / cnt) * 0.18)))
+      ];
+      $("accentPicker").value = rgbToHex(...bestRgb);
+      $("tintPicker").value = rgbToHex(...tintRgb);
+    }
+
+    function handleFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const targetW = Math.min(840, img.width);
+          const targetH = Math.round(img.height * (targetW / img.width));
+          const canvas = document.createElement("canvas");
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+          currentDataUri = canvas.toDataURL("image/jpeg", 0.84);
+          $("urlInput").value = "";
+          const stem = file.name.replace(/\.[^.]+$/, "").replace(/[^a-zA-Z0-9_-]+/g, "-").toLowerCase() || "custom-wallpaper";
+          $("nameInput").value = stem;
+          extractColorsFromImage(img);
+          $("uploadLabel").innerHTML = `<b>Đã nạp & nén mượt: ${file.name}</b> (${targetW}×${targetH}px · ${Math.round(currentDataUri.length * 0.75 / 1024)} KB)`;
+          updatePreview();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function resolveExportImageUri() {
+      const customUrl = $("urlInput").value.trim();
+      if (customUrl) return customUrl;
+      if (currentDataUri) return currentDataUri;
+      // Convert selected preset image to data URI so exported .js works 100% offline!
+      const resp = await fetch(PRESETS[activePreset].url);
+      const blob = await resp.blob();
+      return await new Promise((resolve) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.readAsDataURL(blob);
+      });
+    }
+
+    function triggerDownload(filename, text, mime) {
+      const blob = new Blob([text], { type: mime });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    }
+
+    $("dlCssBtn").addEventListener("click", () => {
+      const rawName = ($("nameInput").value.trim() || "custom-glass").replace(/[^a-zA-Z0-9_-]+/g, "-");
+      const style = $("styleSelect").value;
+      const scale = style === "ultra" ? 0.72 : (style === "solid" ? 1.28 : 1.0);
+      const css = buildSunbirdCss(rawName, $("accentPicker").value, $("tintPicker").value, scale);
+      triggerDownload(`${rawName}.theme.css`, css, "text/css;charset=utf-8");
+      $("statusMsg").textContent = `Đã tải ${rawName}.theme.css!`;
+    });
+
+    $("dlPluginBtn").addEventListener("click", async () => {
+      $("statusMsg").textContent = "Đang đóng gói Plugin Sunbird v3.1...";
+      try {
+        const rawName = ($("nameInput").value.trim() || "custom-wallpaper").replace(/[^a-zA-Z0-9_-]+/g, "-");
+        const uri = await resolveExportImageUri();
+        const accent = $("accentPicker").value;
+        const tint = $("tintPicker").value;
+        const tintRgb = hexToRgb(tint);
+        const baseRgb = shiftColor(tintRgb, -3).map(v => Math.max(2, v));
+        const brightStr = (parseInt($("brightRange").value, 10) / 100).toFixed(2);
+        const chosenStyle = $("styleSelect").value;
+
+        const themesMap = {
+          pop: { furina: buildSunbirdCss(rawName, accent, tint, 1.0) },
+          ultra: { furina: buildSunbirdCss(rawName, accent, tint, 0.72) },
+          solid: { furina: buildSunbirdCss(rawName, accent, tint, 1.28) }
+        };
+        const wallpapersMap = { furina: uri, rimuru: uri, aqua: uri };
+        const tintsMap = { furina: tintRgb, rimuru: tintRgb, aqua: tintRgb };
+        const basesMap = { furina: baseRgb, rimuru: baseRgb, aqua: baseRgb };
+
+        let body = RUNTIME_BODY
+          .replace('default: "pop",', `default: "${chosenStyle}",`)
+          .replace('default: "0.72",', `default: "${brightStr}",`);
+
+        const js = [
+          `// @description Custom Sunbird Wallpaper (${rawName}) - Generated by Sunbird Wallpaper Studio v3.1`,
+          `// @version 3.1.0`,
+          `// @author Sunbird Wallpaper Studio`,
+          `// @permissions hooks http`,
+          ``,
+          `(function () {`,
+          `  var WALLPAPERS = ${JSON.stringify(wallpapersMap)};`,
+          `  var THEMES_BY_PRESET = ${JSON.stringify(themesMap)};`,
+          `  var TINT_RGB = ${JSON.stringify(tintsMap)};`,
+          `  var BASE_RGB = ${JSON.stringify(basesMap)};`,
+          ``,
+          body
+        ].join("\n");
+
+        triggerDownload(`${rawName}.js`, js, "application/javascript;charset=utf-8");
+        $("statusMsg").textContent = `Đã xuất ${rawName}.js! Vào Sunbird → Install plugin → Choose a .js file để cài.`;
+      } catch (e) {
+        $("statusMsg").textContent = "Lỗi khi đóng gói ảnh: " + e.message;
+      }
+    });
+
+    // Wire UI controls
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activePreset = btn.dataset.preset;
+        currentDataUri = "";
+        const p = PRESETS[activePreset];
+        $("nameInput").value = p.name;
+        $("accentPicker").value = p.accent;
+        $("tintPicker").value = p.tint;
+        $("brightRange").value = p.brightness;
+        $("urlInput").value = "";
+        updatePreview();
+      });
+    });
+
+    $("fileInput").addEventListener("change", (e) => handleFile(e.target.files[0]));
+    $("dropZone").addEventListener("dragover", (e) => { e.preventDefault(); });
+    $("dropZone").addEventListener("drop", (e) => {
+      e.preventDefault();
+      if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+    });
+
+    ["urlInput", "accentPicker", "tintPicker", "brightRange", "styleSelect"].forEach((id) => {
+      $(id).addEventListener("input", updatePreview);
+    });
+
+    $("viewProfileBtn").addEventListener("click", () => {
+      $("viewProfileBtn").classList.add("active");
+      $("viewChatBtn").classList.remove("active");
+      $("profileMock").classList.remove("hidden");
+      $("chatMock").classList.add("hidden");
+    });
+    $("viewChatBtn").addEventListener("click", () => {
+      $("viewChatBtn").classList.add("active");
+      $("viewProfileBtn").classList.remove("active");
+      $("chatMock").classList.remove("hidden");
+      $("profileMock").classList.add("hidden");
+    });
+
+    $("copyRepoBtn").addEventListener("click", () => {
+      navigator.clipboard.writeText("HoangHaoHanx/sunbird-wallpaper");
+      $("copyRepoBtn").textContent = "Đã Copy!";
+      setTimeout(() => { $("copyRepoBtn").textContent = "Copy mã Repo"; }, 1800);
+    });
+
+    updatePreview();
+  </script>
+</body>
+</html>

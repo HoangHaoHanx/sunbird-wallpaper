@@ -1,0 +1,18 @@
+[
+  {
+    "name": "anime-wallpaper",
+    "version": "3.1.0",
+    "description": "Hinh nen Anime v3.1 (nhung san Offline Furina, Rimuru, Aqua Violet + Custom URL) - Kinh noi vien sang, xuyen thau Profile/Settings/Thanh duoi & chong de chu khung Chat",
+    "format": "js",
+    "url": "https://github.com/HoangHaoHanx/sunbird-wallpaper/releases/latest/download/anime-wallpaper.js",
+    "sha256": "05588d1a9aabcabac4a985accf9bb3a3a42a97a49ffffd36ff9ca5e138d0aefa"
+  },
+  {
+    "name": "anime-wallpaper-lite",
+    "version": "3.1.0",
+    "description": "Ban nhe Online (~247 KB, tai anh tu GitHub hoac link tuy chinh) - Kinh noi vien sang v6.0, xuyen thau Profile/Settings/Thanh duoi & chong de chu khung Chat",
+    "format": "js",
+    "url": "https://github.com/HoangHaoHanx/sunbird-wallpaper/releases/latest/download/anime-wallpaper-lite.js",
+    "sha256": "142c986bad6381e382c0e249a56c9f5055ee56fc7adf8c597f7b87f748b6eb80"
+  }
+]
