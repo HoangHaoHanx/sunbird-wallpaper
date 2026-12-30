@@ -1,7 +1,7 @@
-// @description [Lite] Sunbird Mobile Wallpaper v3.2 (Pick any local image from phone + Online presets + Neon Glass & Chat anti-bleed)
-// @version 3.2.0
+// @description [Lite] Sunbird Mobile Wallpaper v3.3 — Long-press any photo in Discord to set as wallpaper + online presets (~258 KB)
+// @version 3.3.0
 // @author HoangHaoHanx
-// @permissions hooks http file-picker
+// @permissions hooks http
 
 (function () {
   var WALLPAPERS = {"furina": "https://raw.githubusercontent.com/HoangHaoHanx/sunbird-wallpaper/main/assets/wallpapers/furina.jpg", "rimuru": "https://raw.githubusercontent.com/HoangHaoHanx/sunbird-wallpaper/main/assets/wallpapers/rimuru.jpg", "aqua": "https://raw.githubusercontent.com/HoangHaoHanx/sunbird-wallpaper/main/assets/wallpapers/aqua.jpg"};
@@ -22,31 +22,31 @@
   var rootHoldRemover = null;
   var remapRemover = null;
   var nodeHookRemover = null;
+  var msgActionRemover = null;
   var currentBefore = null;
   var appliedCss = false;
   var stopped = false;
   var checkScheduled = false;
-  var pickingFile = false;
+  var busySetting = false;
 
   var cfg = phoenix.settings.define({
-    pickLocalImage: {
-      title: "Chon anh tu thu vien / bo nho may (Khong can link)",
-      description: "Mo trinh chon tep cua dien thoai de chon anh JPG/PNG/WebP/GIF luu truc tiep Offline",
-      type: "button",
-      onPress: function () { handlePickLocalImage(); }
+    howToUpload: {
+      title: "Cach doi anh tu thu vien dien thoai (Khong can copy link)",
+      description: "Gui anh tu thu vien vao 1 kenh/chat rieng (hoac chon anh bat ky tren Discord) -> Nhan giu vao tin nhan co anh -> Bam 'Dat lam hinh nen Sunbird'!",
+      type: "notice"
     },
     clearLocalImage: {
-      title: "Xoa anh da tai tu may",
-      description: "Xoa anh cuc bo dang luu trong bo nho plugin va quay ve hinh nen mac dinh",
+      title: "Xoa anh da dat tu tin nhan",
+      description: "Xoa anh dang luu va quay ve hinh nen mac dinh",
       type: "button",
       onPress: function () { handleClearLocalImage(); }
     },
     wallpaper: {
       title: "Chon hinh nen dang dung",
-      description: "Chon 'Anh da tai tu may' sau khi bam nut chon anh o tren, hoac chon 3 anh co san",
+      description: "Tu dong chuyen sang muc 0 khi ban nhan giu anh trong chat -> Dat lam hinh nen Sunbird",
       type: "select",
       options: [
-        { value: "local", label: "0. Anh da tai tu may (Offline)" },
+        { value: "local", label: "0. Anh da chon tu tin nhan / thu vien" },
         { value: "furina", label: "1. Furina (Xanh duong)" },
         { value: "rimuru", label: "2. Rimuru (Xanh da troi)" },
         { value: "aqua", label: "3. Aqua Violet (Tim & Xanh ngoc)" },
@@ -208,6 +208,17 @@
     }
   }
 
+  function isImageName(name) {
+    var lower = String(name || "").split("?")[0].split("#")[0].toLowerCase();
+    return (
+      lower.endsWith(".jpg") ||
+      lower.endsWith(".jpeg") ||
+      lower.endsWith(".png") ||
+      lower.endsWith(".webp") ||
+      lower.endsWith(".gif")
+    );
+  }
+
   function detectImageMime(bytes, contentType, filename) {
     if (bytes && bytes.length >= 12) {
       if (bytes[0] === 0xFF && bytes[1] === 0xD8 && bytes[2] === 0xFF) return "image/jpeg";
@@ -220,16 +231,59 @@
     }
     var ct = String(contentType || "").toLowerCase();
     if (ct.indexOf("image/") === 0) return ct.split(";")[0].trim();
-    var lower = String(filename || "").toLowerCase();
+    var lower = String(filename || "").split("?")[0].toLowerCase();
     if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
     if (lower.endsWith(".png")) return "image/png";
     if (lower.endsWith(".webp")) return "image/webp";
     if (lower.endsWith(".gif")) return "image/gif";
+    return "image/jpeg";
+  }
+
+  function extractImageFromMessage(msg) {
+    if (!msg) return null;
+    if (msg.attachments && msg.attachments.length > 0) {
+      for (var i = 0; i < msg.attachments.length; i++) {
+        var att = msg.attachments[i];
+        if (!att) continue;
+        var ct = String(att.content_type || "").toLowerCase();
+        var url = att.url || att.proxy_url || "";
+        if (url && (ct.indexOf("image/") === 0 || isImageName(att.filename) || isImageName(url) || (att.width && att.height))) {
+          return {
+            url: url,
+            filename: att.filename || "discord-image.jpg",
+            contentType: ct
+          };
+        }
+      }
+    }
+    if (msg.embeds && msg.embeds.length > 0) {
+      for (var j = 0; j < msg.embeds.length; j++) {
+        var emb = msg.embeds[j];
+        if (!emb) continue;
+        var imgObj = emb.image || emb.thumbnail;
+        var eUrl = imgObj && (imgObj.url || imgObj.proxy_url);
+        if (eUrl) {
+          return {
+            url: eUrl,
+            filename: "embed-image.jpg",
+            contentType: ""
+          };
+        }
+      }
+    }
+    if (msg.content && typeof msg.content === "string") {
+      var m = msg.content.match(/https?:\/\/[^\s<>"]+\.(?:jpg|jpeg|png|webp|gif)(?:\?[^\s<>"]*)?/i);
+      if (m && m[0]) {
+        return {
+          url: m[0],
+          filename: "link-image.jpg",
+          contentType: ""
+        };
+      }
+    }
     return null;
   }
 
-  // Chunked Base64 encoder (98304 bytes = 3 * 32768 -> exact 3-byte alignment, no mid-stream padding,
-  // yields to QuickJS event loop so multi-megabyte gallery images never hit execution budget!)
   async function uint8ToBase64Async(bytes) {
     var len = bytes.length;
     var chunkSize = 98304;
@@ -274,56 +328,51 @@
     }
   }
 
-  async function handlePickLocalImage() {
-    if (pickingFile || stopped) return;
-    if (typeof phoenix.pickFile !== "function") {
-      notifyUser(
-        "Sunbird chua ho tro chon tep",
-        "Hay cap nhat Sunbird ban moi nhat (Check for updates) hoac dung Web Studio de tao file .js!"
-      );
+  async function setWallpaperFromMessage(ctx) {
+    if (busySetting || stopped) return;
+    var info = extractImageFromMessage(ctx && ctx.message);
+    if (!info || !info.url) {
+      notifyUser("Khong tim thay anh", "Tin nhan nay khong co tep anh hop le.");
       return;
     }
-    pickingFile = true;
+    busySetting = true;
     try {
-      var file = await phoenix.pickFile();
-      if (!file || !file.data) {
-        return;
+      var finalUri = info.url;
+      var savedOffline = false;
+
+      // On Sunbird builds that expose FetchResponse.bytes(), cache offline as Base64 so it NEVER expires!
+      if (typeof phoenix.fetch === "function") {
+        try {
+          var resp = await phoenix.fetch(info.url);
+          if (resp && resp.ok && typeof resp.bytes === "function") {
+            var bytes = await resp.bytes();
+            if (bytes && bytes.length > 0 && bytes.length <= MAX_LOCAL_BYTES) {
+              var mime = detectImageMime(bytes, info.contentType, info.filename);
+              var b64 = await uint8ToBase64Async(bytes);
+              finalUri = "data:" + mime + ";base64," + b64;
+              savedOffline = true;
+            }
+          }
+        } catch (fetchErr) {
+          phoenix.log.warn("offline cache skipped, using direct URL: " + fetchErr);
+        }
       }
-      var bytes = file.data;
-      if (bytes.length === 0) {
-        notifyUser("Tep trong", "Khong doc duoc du lieu anh.");
-        return;
-      }
-      if (bytes.length > MAX_LOCAL_BYTES) {
-        notifyUser(
-          "Anh qua nang (> 8 MB)",
-          "Hay chon anh nhe hon 8 MB de tranh giat/lag khi vuot tren dien thoai."
-        );
-        return;
-      }
-      var mime = detectImageMime(bytes, file.contentType, file.filename);
-      if (!mime) {
-        notifyUser(
-          "Khong phai tep anh",
-          "Vui long chon tep anh dinh dang JPG, PNG, WebP hoac GIF."
-        );
-        return;
-      }
-      notifyUser("Dang xu ly anh...", (file.filename || "image") + " (" + Math.round(bytes.length / 1024) + " KB)");
-      var b64 = await uint8ToBase64Async(bytes);
-      var dataUri = "data:" + mime + ";base64," + b64;
+
       if (phoenix.storage && typeof phoenix.storage.set === "function") {
-        phoenix.storage.set(STORAGE_URI_KEY, dataUri);
-        phoenix.storage.set(STORAGE_NAME_KEY, String(file.filename || "local-image"));
+        phoenix.storage.set(STORAGE_URI_KEY, finalUri);
+        phoenix.storage.set(STORAGE_NAME_KEY, info.filename);
       }
       cfg.wallpaper = "local";
       applyAll(false);
-      notifyUser("Da doi hinh nen thanh cong!", "Dang dung: " + (file.filename || "Anh tu may"));
+      notifyUser(
+        "Da dat lam hinh nen Sunbird!",
+        info.filename + (savedOffline ? " (Da luu Offline vinh vien)" : " (Ap dung thanh cong)")
+      );
     } catch (e) {
-      phoenix.log.error("pickFile failed: " + e);
-      notifyUser("Loi chon anh", String(e));
+      phoenix.log.error("setWallpaperFromMessage failed: " + e);
+      notifyUser("Loi dat hinh nen", String(e));
     } finally {
-      pickingFile = false;
+      busySetting = false;
     }
   }
 
@@ -338,7 +387,7 @@
       cfg.wallpaper = "furina";
     }
     applyAll(false);
-    notifyUser("Da xoa anh tu may", "Da quay ve hinh nen mac dinh.");
+    notifyUser("Da xoa anh da luu", "Da quay ve hinh nen mac dinh.");
   }
 
   function activeKey() {
@@ -894,6 +943,24 @@
   applySyncedTheme();
   applyColorRemap();
 
+  // Long-press any photo message in Discord -> "Dat lam hinh nen Sunbird" (no links, works on ALL Sunbird builds!)
+  if (phoenix.ui && typeof phoenix.ui.addMessageAction === "function") {
+    try {
+      msgActionRemover = phoenix.ui.addMessageAction({
+        label: "Dat lam hinh nen Sunbird",
+        priority: 50,
+        visible: function (ctx) {
+          return extractImageFromMessage(ctx && ctx.message) !== null;
+        },
+        onPress: function (ctx) {
+          setWallpaperFromMessage(ctx);
+        }
+      });
+    } catch (e) {
+      phoenix.log.warn("addMessageAction skipped: " + e);
+    }
+  }
+
   if (phoenix.ui && typeof phoenix.ui.onNode === "function") {
     try {
       nodeHookRemover = phoenix.ui.onNode({ prefix: "" }, function (node) {
@@ -938,6 +1005,10 @@
 
   phoenix.onUnload(function () {
     stopped = true;
+    if (msgActionRemover) {
+      try { msgActionRemover(); } catch (_) {}
+      msgActionRemover = null;
+    }
     if (nodeHookRemover) {
       try { nodeHookRemover(); } catch (_) {}
       nodeHookRemover = null;

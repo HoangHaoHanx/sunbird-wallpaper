@@ -1,6 +1,6 @@
 # Sunbird Wallpaper & Neon Glass Theme Studio
 
-A **background wallpaper plugin (`.js` v3.2)**, **Neon Frosted Glass themes (`.theme.css` v6.0)**, and an **interactive Web Studio** for generating custom wallpapers and matching themes for **Sunbird** (Discord Android / Phoenix mod).
+A **background wallpaper plugin (`.js` v3.3)**, **Neon Frosted Glass themes (`.theme.css` v6.0)**, and an **interactive Web Studio** for generating custom wallpapers and matching themes for **Sunbird** (Discord Android / Phoenix mod).
 
 **Author:** [HoangHaoHanx](https://github.com/HoangHaoHanx)
 
@@ -10,10 +10,10 @@ A **background wallpaper plugin (`.js` v3.2)**, **Neon Frosted Glass themes (`.t
 
 ---
 
-## Features (Plugin v3.2 + Neon Glass v6.0)
+## Features (Plugin v3.3 + Neon Glass v6.0)
 
-- **Pick Any Image Directly From Your Phone (No Link Required):** Tap **"Chon anh tu thu vien / bo nho may"** inside plugin settings to open Android's native file picker (`phoenix.pickFile()`). Supports JPG, PNG, WebP, and GIF, encodes in non-blocking async chunks, and saves offline to `phoenix.storage` so your chosen wallpaper stays active across app restarts.
-- **Built-in Custom Color Pickers:** Fine-tune your own **Accent** and **Glass Tint** colors right inside plugin settings to match any local wallpaper you upload.
+- **Set Any Photo Without Links (Universal Across All Sunbird Builds):** Send any image from your phone gallery to a private channel/DM (or find any photo message in Discord), **long-press the message**, and tap **"Dat lam hinh nen Sunbird"** (`phoenix.ui.addMessageAction`). Requires only `@permissions hooks http`, so it works seamlessly on **all Sunbird Stable and Prerelease builds** — and automatically caches the image offline as Base64 on builds exposing `FetchResponse.bytes()`.
+- **Built-in Custom Color Pickers:** Fine-tune your own **Accent** and **Glass Tint** colors right inside plugin settings to match any wallpaper you choose.
 - **Real Background Wallpapers on Sunbird Mobile:** Goes beyond Sunbird's color-only `.theme.css` loader by mounting a non-blocking full-screen image layer via `phoenix.ui.mount("root", ...)`.
 - **Reliable Cold-Boot Persistence:** Synchronously activates Sunbird's `ACTIVE` patch pipeline (`onNode` + `remapColors`) before Discord's first frame, paired with a lightweight watchdog that automatically remounts if Discord replaces the root node.
 - **Zero Channel-List Bleed Behind Chat:** Detects the full-screen chat page container (including the top channel header down to the composer bar) and mounts an isolated wallpaper + soft dark glass veil beneath it, keeping chat translucent while completely blocking underlying channel list text.
@@ -31,8 +31,8 @@ A **background wallpaper plugin (`.js` v3.2)**, **Neon Frosted Glass themes (`.t
    HoangHaoHanx/sunbird-wallpaper
    ```
 3. Install either:
-   - **`anime-wallpaper`** — Full offline edition with 3 embedded wallpapers (Furina, Rimuru, Aqua Violet) + custom URL support.
-   - **`anime-wallpaper-lite`** — Lightweight online edition (~249 KB) that loads presets directly from GitHub or a custom URL.
+   - **`anime-wallpaper`** — Full offline edition with 3 embedded wallpapers (Furina, Rimuru, Aqua Violet) + long-press any Discord image & custom URL support.
+   - **`anime-wallpaper-lite`** — Lightweight online edition (~261 KB) that loads presets directly from GitHub + long-press any Discord image & custom URL support.
 
 ### Option 2: Direct URL (`From a URL`)
 Go to **Sunbird → Install plugin → From a URL** and paste either link:
@@ -41,7 +41,7 @@ Go to **Sunbird → Install plugin → From a URL** and paste either link:
   ```text
   https://raw.githubusercontent.com/HoangHaoHanx/sunbird-wallpaper/main/plugins/anime-wallpaper.js
   ```
-- **Lite Online Edition (~249 KB):**
+- **Lite Online Edition (~261 KB):**
   ```text
   https://raw.githubusercontent.com/HoangHaoHanx/sunbird-wallpaper/main/plugins/anime-wallpaper-lite.js
   ```
@@ -81,8 +81,8 @@ sunbird-wallpaper/
 ├── index.html                        # Web Studio for custom Sunbird wallpapers & themes (GitHub Pages)
 ├── external.json                     # Sunbird-compatible plugin repository catalog with SHA-256 hashes
 ├── plugins/
-│   ├── anime-wallpaper.js            # Plugin v3.1 full offline bundle (3 embedded wallpapers)
-│   └── anime-wallpaper-lite.js       # Plugin v3.1 lightweight online edition
+│   ├── anime-wallpaper.js            # Plugin v3.3 full offline bundle (3 embedded wallpapers)
+│   └── anime-wallpaper-lite.js       # Plugin v3.3 lightweight online edition
 ├── themes/
 │   ├── 1-Furina.theme.css            # Neon Glass v6.0 palette — Furina
 │   ├── 2-Rimuru.theme.css            # Neon Glass v6.0 palette — Rimuru

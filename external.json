@@ -1,18 +1,18 @@
 [
   {
     "name": "anime-wallpaper",
-    "version": "3.2.0",
-    "description": "Sunbird Mobile Wallpaper v3.2 — Pick any image directly from phone storage (no link needed!) + 3 offline presets + Neon Glass & Chat anti-bleed",
+    "version": "3.3.0",
+    "description": "Sunbird Mobile Wallpaper v3.3 — Long-press any photo message in Discord to set as wallpaper (works on all Sunbird builds!) + 3 offline presets + Neon Glass",
     "format": "js",
     "url": "https://github.com/HoangHaoHanx/sunbird-wallpaper/releases/latest/download/anime-wallpaper.js",
-    "sha256": "fb41bae14d23c8f9b34d4b62e02d9514a718ac0330c07d71ffadec106e67c14a"
+    "sha256": "44f29787e60286cafb4942283010f318f221cdb8a5aa78d8c25b9e794c1a2b86"
   },
   {
     "name": "anime-wallpaper-lite",
-    "version": "3.2.0",
-    "description": "[Lite] Sunbird Mobile Wallpaper v3.2 — Pick any image directly from phone storage (no link needed!) + online presets (~255 KB)",
+    "version": "3.3.0",
+    "description": "[Lite] Sunbird Mobile Wallpaper v3.3 — Long-press any photo message in Discord to set as wallpaper + online presets (~258 KB)",
     "format": "js",
     "url": "https://github.com/HoangHaoHanx/sunbird-wallpaper/releases/latest/download/anime-wallpaper-lite.js",
-    "sha256": "fc43fb23cd6c7f6083a4a2dbe37b534c2640f90c96c14ffd6e0fa344fe5ef839"
+    "sha256": "71e4fd59860558977d90f4ec7297fdb9d9dea3953ddb651183aa75efadcbf303"
   }
 ]
