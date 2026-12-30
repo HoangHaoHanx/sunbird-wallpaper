@@ -1,6 +1,6 @@
 # Sunbird Wallpaper & Neon Glass Theme Studio
 
-A **background wallpaper plugin (`.js` v3.1)**, **Neon Frosted Glass themes (`.theme.css` v6.0)**, and an **interactive Web Studio** for generating custom wallpapers and matching themes for **Sunbird** (Discord Android / Phoenix mod).
+A **background wallpaper plugin (`.js` v3.2)**, **Neon Frosted Glass themes (`.theme.css` v6.0)**, and an **interactive Web Studio** for generating custom wallpapers and matching themes for **Sunbird** (Discord Android / Phoenix mod).
 
 **Author:** [HoangHaoHanx](https://github.com/HoangHaoHanx)
 
@@ -10,8 +10,10 @@ A **background wallpaper plugin (`.js` v3.1)**, **Neon Frosted Glass themes (`.t
 
 ---
 
-## Features (Plugin v3.1 + Neon Glass v6.0)
+## Features (Plugin v3.2 + Neon Glass v6.0)
 
+- **Pick Any Image Directly From Your Phone (No Link Required):** Tap **"Chon anh tu thu vien / bo nho may"** inside plugin settings to open Android's native file picker (`phoenix.pickFile()`). Supports JPG, PNG, WebP, and GIF, encodes in non-blocking async chunks, and saves offline to `phoenix.storage` so your chosen wallpaper stays active across app restarts.
+- **Built-in Custom Color Pickers:** Fine-tune your own **Accent** and **Glass Tint** colors right inside plugin settings to match any local wallpaper you upload.
 - **Real Background Wallpapers on Sunbird Mobile:** Goes beyond Sunbird's color-only `.theme.css` loader by mounting a non-blocking full-screen image layer via `phoenix.ui.mount("root", ...)`.
 - **Reliable Cold-Boot Persistence:** Synchronously activates Sunbird's `ACTIVE` patch pipeline (`onNode` + `remapColors`) before Discord's first frame, paired with a lightweight watchdog that automatically remounts if Discord replaces the root node.
 - **Zero Channel-List Bleed Behind Chat:** Detects the full-screen chat page container (including the top channel header down to the composer bar) and mounts an isolated wallpaper + soft dark glass veil beneath it, keeping chat translucent while completely blocking underlying channel list text.
